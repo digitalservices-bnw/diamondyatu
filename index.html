@@ -227,7 +227,7 @@
           <!-- Left Side Preview Photo -->
           <img
             id="galleryPrevImg"
-            src="image03.jpg"
+            src="image04.jpg"
             alt="Previous photo"
             class="absolute left-0 h-[310px] w-[110px] -translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
           />
@@ -244,6 +244,14 @@
           <img
             id="galleryNextImg"
             src="image02.jpg"
+            alt="Next photo"
+            class="absolute right-0 h-[310px] w-[110px] translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
+          />
+
+          <!-- Right Side Preview Photo -->
+          <img
+            id="galleryNextImg"
+            src="image05.jpg"
             alt="Next photo"
             class="absolute right-0 h-[310px] w-[110px] translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
           />
@@ -513,23 +521,23 @@
         <div class="rounded-xl border border-olive/15 bg-[#324eab] p-4 shadow-sm">
           <p class="text-xs font-semibold text-white">Qr — Kpay / Wallet</p>
           <img
-            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Groom-Sample-Account-123456"
+            src="imageK.jpg"
             alt="Groom QR Code"
             class="mx-auto mt-3 h-36 w-36 rounded-lg border p-1.5"
           />
           <p class="mt-2 font-mono text-xs text-white">09-422486055 (Kpay)</p>
-          <p class="text-[11px] text-white">ZLH (Sample)</p>
+          <p class="text-[11px] text-white">Zaw Lwin Htwe</p>
         </div>
 
         <div class="rounded-xl border border-olive/15 bg-[#edea1c] p-4 shadow-sm">
           <p class="text-xs font-semibold text-oliveDark">Qr — Wave / Wallet</p>
           <img
-            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Bride-Sample-Account-987654"
+            src="imageW.jpg"
             alt="Bride QR Code"
             class="mx-auto mt-3 h-36 w-36 rounded-lg border p-1.5"
           />
-          <p class="mt-2 font-mono text-xs text-black">09-957561065 (Wave)</p>
-          <p class="text-[11px] text-black">KTA (Sample)</p>
+          <p class="mt-2 font-mono text-xs text-black">09-422486055 (Wave)</p>
+          <p class="text-[11px] text-black">Zaw Lwin Htwe</p>
         </div>
       </div>
     </div>
@@ -567,7 +575,8 @@
     const photos = [
       'image01.jpg',
       'image02.jpg',
-      'image03.jpg',
+      'image04.jpg',
+      'image05.jpg',
     ];
     let photoIdx = 0;
     const galleryImg = document.getElementById('galleryImg');
