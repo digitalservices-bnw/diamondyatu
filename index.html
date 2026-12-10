@@ -572,11 +572,12 @@
     });
 
     // 2. Side Preview Gallery + Dots Indicator
+    // 2. Dynamic Side Preview Gallery + Dots Indicator (ပုံဘယ်နှပုံထည့်ထည့် အလိုအလျောက် အလုပ်လုပ်သည်)
     const photos = [
       'image01.jpg',
       'image02.jpg',
       'image04.jpg',
-      'image05.jpg',
+      'image05.jpg', // နောက်ပိုင်း ပုံထပ်ထည့်ချင်ရင် ဒီလို comma ခံပြီး ထပ်ထည့်ရုံပါပဲ
     ];
     let photoIdx = 0;
     const galleryImg = document.getElementById('galleryImg');
@@ -604,17 +605,15 @@
     }
 
     function renderPhoto() {
+      if (!photos.length) return;
+      photoIdx = ((photoIdx % photos.length) + photos.length) % photos.length;
       const prevIdx = (photoIdx - 1 + photos.length) % photos.length;
       const nextIdx = (photoIdx + 1) % photos.length;
 
-      galleryImg.style.opacity = '0.35';
-      setTimeout(() => {
-        galleryImg.src = photos[photoIdx];
-        galleryPrevImg.src = photos[prevIdx];
-        galleryNextImg.src = photos[nextIdx];
-        galleryImg.style.opacity = '1';
-        renderDots();
-      }, 110);
+      galleryPrevImg.src = photos[prevIdx];
+      galleryImg.src = photos[photoIdx];
+      galleryNextImg.src = photos[nextIdx];
+      renderDots();
     }
 
     function nextPhoto() {
@@ -655,7 +654,6 @@
       const rect = galleryStage.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
       if (clickX < rect.width * 0.3) prevPhoto();
-      else if (clickX > rect.width * 0.7) nextPhoto();
       else nextPhoto();
     });
 
