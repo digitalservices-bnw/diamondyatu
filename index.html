@@ -677,12 +677,11 @@
 
     renderPhoto();
 
-        // 3. Countdown to January 1, 2027 08:00 AM
+            // 3. Countdown to January 1, 2027 08:00 AM
     const targetDate = new Date('2027-01-01T08:00:00').getTime();
     const endedDate = new Date('2027-01-01T10:30:00').getTime(); // လိုအပ်ရင် ပွဲပြီးချိန်ကို ညှိနိုင်သည်
     const countdownText = document.getElementById('countdownText');
 
-    // ပွဲကျင်းပနေချိန်အတွက်: "34 min ago" သို့မဟုတ် "1 hour 16 min ago"
     function formatStartedAgo(ms) {
       const totalMinutes = Math.max(1, Math.floor(ms / 60000));
       const hours = Math.floor(totalMinutes / 60);
@@ -698,7 +697,6 @@
       return `${hours} ${hourLabel} ${mins} min ago`;
     }
 
-    // ပွဲပြီးချိန်အတွက်: အများဆုံး unit တစ်ခုတည်း ("min ago" / "hour ago" / "days ago" / "months ago")
     function formatEndedAgo(ms) {
       const totalMinutes = Math.max(1, Math.floor(ms / 60000));
       if (totalMinutes < 60) {
@@ -720,23 +718,21 @@
     }
 
     function updateCountdown() {
+      if (!countdownText) return;
       const now = Date.now();
 
-      // ၃။ ပွဲပြီးသွားချိန်
       if (now >= endedDate) {
         const ago = formatEndedAgo(now - endedDate);
         countdownText.innerHTML = `Thanks a lot - Ceremony ended.<br /><span class="text-[11px] text-muted">${ago}</span>`;
         return;
       }
 
-      // ၂။ ပွဲစချိန် နှင့် ကျင်းပနေချိန်အတွင်း
       if (now >= targetDate) {
         const startedAgo = formatStartedAgo(now - targetDate);
         countdownText.innerHTML = `Today is the big day! Ceremony started.<br /><span class="text-[11px] text-muted">${startedAgo}</span>`;
         return;
       }
 
-      // ၁။ ပွဲမရောက်ခင် Countdown
       const diff = targetDate - now;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -747,6 +743,25 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // 4. January 2027 Calendar (Jan 1, 2027 is Friday -> 4 empty slots Mon-Thu)
+    const calendarDays = document.getElementById('calendarDays');
+    if (calendarDays) {
+      calendarDays.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const empty = document.createElement('span');
+        calendarDays.appendChild(empty);
+      }
+      for (let d = 1; d <= 31; d++) {
+        const cell = document.createElement('span');
+        cell.textContent = d;
+        cell.className = 'mx-auto flex h-6 w-6 items-center justify-center rounded-full';
+        if (d === 1) {
+          cell.className = 'mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-white text-oliveDark font-bold shadow';
+        }
+        calendarDays.appendChild(cell);
+      }
+    }
 
 
     // 5. Gift Box Modal
