@@ -1,360 +1,696 @@
 <!DOCTYPE html>
-<html lang="my" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</title>
-  <!-- Tailwind CSS CDN -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZLH &amp; KTA — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- SwiperJS CSS for Carousel Effect -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            themeColor: '#4A7C59',
-            themeBg: '#F9F6F0',
-          }
-        }
-      }
-    }
+            cream: '#FAF8F3',
+            creamDark: '#F2EFE6',
+            olive: '#6E825E',
+            oliveDark: '#556648',
+            oliveDeep: '#3E4B34',
+            ink: '#434B3B',
+            muted: '#737B6B',
+          },
+          fontFamily: {
+            serifDisplay: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sansClean: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
   </script>
   <style>
-    /* Custom Font Registration */
-    @font-face {
-      font-family: 'CustomFont';
-      src: url('fontone.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
     body {
-      font-family: 'CustomFont', sans-serif;
-      background-color: #F9F6F0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 24 24' fill='%234A7C59' opacity='0.05'%3E%3Cpath d='M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C15,20 20,13 20,8Z'/%3E%3C/svg%3E");
-      
-      /* စာသား Select လုပ်ခြင်းကို ပိတ်ရန် */
-      -webkit-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
+      background-color: #ece8de;
+      color: #434B3B;
+      font-family: 'Montserrat', sans-serif;
     }
-
-    /* Main Photo Arch Shape (အပေါ်၂ထောင့် အခုံးပုံစံ၊ အောက်၂ထောင့် border rounded အသေး) */
-    .main-photo-arch {
-      border-top-left-radius: 9999px !important;
-      border-top-right-radius: 9999px !important;
-      border-bottom-left-radius: 1rem !important;
-      border-bottom-right-radius: 1rem !important;
-      overflow: hidden;
+    .floral-bg {
+      background-color: #FAF8F3;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(110, 130, 94, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 92% 18%, rgba(110, 130, 94, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 15% 65%, rgba(110, 130, 94, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 88%, rgba(110, 130, 94, 0.11) 0%, transparent 45%);
     }
-
-    /* Swiper Coverflow Customization */
-    .swiper {
-      width: 100%;
-      padding-top: 40px !important;
-      padding-bottom: 40px !important;
-      padding-left: 20px !important;
-      padding-right: 20px !important;
-      overflow: hidden;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
-    .swiper-slide {
-      background-position: center;
-      background-size: cover;
-      width: 200px;
-      height: 280px;
-      filter: brightness(0.6);
-      transition: all 0.4s ease;
-      border-radius: 1.5rem !important;
-      overflow: hidden !important;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    .animate-float-slow {
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
-    .swiper-slide-active {
-      filter: brightness(1);
-      transform: scale(1.12);
-      z-index: 10;
-      border-radius: 1.5rem !important;
-      overflow: hidden !important;
+    @keyframes floatPhotoLeft {
+      0%, 100% { transform: translateY(-12px) rotate(-6deg); }
+      50% { transform: translateY(-8px) rotate(-4.5deg); }
     }
-    .swiper-slide img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 1.5rem !important;
+    @keyframes floatPhotoRight {
+      0%, 100% { transform: translateY(-16px) rotate(6deg); }
+      50% { transform: translateY(-6px) rotate(7.5deg); }
     }
-
-    /* Custom Pagination Dots */
-    .swiper-pagination-bullet {
-      background: #4A7C59 !important;
-      opacity: 0.3;
-      width: 8px;
-      height: 8px;
-      transition: all 0.3s ease;
+    .float-photo-left {
+      animation: floatPhotoLeft 3.8s ease-in-out infinite;
     }
-    .swiper-pagination-bullet-active {
-      opacity: 1 !important;
-      width: 22px !important;
-      border-radius: 4px !important;
+    .float-photo-right {
+      animation: floatPhotoRight 4.2s ease-in-out -1.5s infinite;
     }
-
-    /* Music Disc Rotation Animation */
-    @keyframes spin-slow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .animate-spin-slow {
-      animation: spin-slow 4s linear infinite;
-      transform-origin: center;
-      transform-box: fill-box;
+    .spin-disc {
+      animation: spinDisc 5s linear infinite;
     }
-    .paused {
+    .paused-anim {
       animation-play-state: paused;
     }
   </style>
 </head>
-<body class="text-gray-800 antialiased selection:bg-themeColor selection:text-white">
+<body class="min-h-screen flex justify-center">
 
-  <!-- Background Audio -->
-  <audio id="bg-music" loop autoplay>
-    <source src="nyw.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
-  </audio>
+  <!-- =========================================================
+       ၁။ စစချင်း ဖွင့်ရတဲ့ INTRO CARD / OPEN BUTTON
+       ========================================================= -->
+  <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#dfe4d8]/90 backdrop-blur-sm p-4 transition-opacity duration-500">
+    <div class="relative w-full max-w-[360px] rounded-2xl bg-[#FAF8F3] px-7 py-10 text-center shadow-2xl border border-olive/20 overflow-hidden">
+      <div class="pointer-events-none absolute -top-8 -left-8 h-28 w-28 rounded-full bg-olive/10 blur-md"></div>
+      <div class="pointer-events-none absolute -bottom-8 -right-8 h-28 w-28 rounded-full bg-olive/10 blur-md"></div>
 
-  <!-- Floating Music Control Button (Bottom Right) -->
-  <div class="fixed bottom-6 right-6 z-50">
-    <button id="music-toggle" onclick="toggleMusic()" class="w-12 h-12 bg-themeColor text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white focus:outline-none transition transform hover:scale-110">
-      <svg id="music-icon" class="animate-spin-slow w-6 h-6 fill-white" viewBox="0 0 24 24">
-        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-      </svg>
-    </button>
+      <div class="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-olive text-white shadow">
+        <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <h1 class="font-serifDisplay text-4xl leading-tight text-oliveDark">
+        Zaw Lwin Htwe<br />
+        <span class="text-2xl italic font-normal text-muted">&amp;</span><br />
+        Khaing Thu Aung
+      </h1>
+
+      <p class="mt-3 text-xs tracking-[0.18em] text-muted uppercase">January 1st, 2027</p>
+
+      <div class="my-5 space-y-1 font-serifDisplay text-lg text-ink">
+        <p class="italic text-muted text-base">Cordially Invites</p>
+        <p class="inline-block rounded-md bg-olive/10 px-3 py-0.5 font-medium text-oliveDark">to You</p>
+        <p class="text-sm text-muted">to celebrate with our family</p>
+      </div>
+
+      <button
+        id="openInviteBtn"
+        type="button"
+        class="mt-2 inline-flex items-center justify-center rounded-lg bg-olive px-8 py-2.5 text-sm font-medium tracking-wider text-white shadow-md transition hover:bg-oliveDark active:scale-95 cursor-pointer"
+      >
+        Open
+      </button>
+    </div>
   </div>
 
-  <!-- Main Container -->
-  <main class="w-full min-h-screen relative overflow-hidden flex flex-col justify-between">
+  <!-- =========================================================
+       ၂။ MAIN INVITATION CONTAINER
+       ========================================================= -->
+  <div id="inviteApp" class="floral-bg relative w-full max-w-[460px] min-h-screen shadow-2xl overflow-x-clip pb-20 hidden">
 
-    <!-- Top Section: Hero Image & Names -->
-    <section class="text-center px-6 pt-10 pb-6 max-w-md mx-auto w-full">
-      <p class="text-xs uppercase tracking-widest text-themeColor font-semibold mb-2">THE WEDDING INVITATION</p><br>
-      <h1 class="text-3xl font-bold text-gray-900 mb-6">Hein Htet Linn</h1>
-       <h1 class="text-3xl font-bold text-gray-900 mb-6"> & </h1>
-        <h1 class="text-3xl font-bold text-gray-900 mb-6">Shwe Yunn Lae</h1><br>
-      
-      <!-- Pre-wedding Main Photo with Top Arch Shape -->
-      <div class="main-photo-arch relative shadow-lg border-4 border-white aspect-[4/5] bg-gray-100">
-        <img src="main.jpg" 
-             alt="Pre-wedding Main Photo" 
-             class="w-full h-full object-cover">
-      </div>
-    </section>
+    <!-- Top Save The Date + Envelope & Floating Photos -->
+    <header class="pt-10 pb-8 px-5 text-center">
+      <p class="text-[11px] tracking-[0.32em] text-muted uppercase">Save The Date</p>
 
-    <!-- Invitation Text Section -->
-    <section class="px-8 py-4 text-center max-w-md mx-auto w-full">
-      <div class="border-y border-themeColor/20 py-6 my-2">
-        <p class="text-sm leading-relaxed text-gray-600 mb-4">
-          မင်္ဂလာနှစ်ပါး ခရီးစတင်မည့် ကျွန်ုပ်တို့၏ မင်္ဂလာဧည့်ခံပွဲသို့ မေတ္တာရှေ့ထား၍ ကြွရောက်ချီးမြှင့်ပေးပါရန် လှိုက်လှဲစွာ ဖိတ်ကြားအပ်ပါသည်။
-        </p>
-        <div class="space-y-1 text-sm font-medium text-gray-700">
-          <p>🗓 ၂၀၂၈ ခုနှစ်၊ ဖေဖော်ဝါရီလ (၂၃) ရက်</p>
-          <p>⏰ နေ့လယ် (၁၁:၀၀) နာရီ</p>
-          <p>📍 ရန်ကုန်မြို့</p>
-        </div>
-      </div>
-    </section>
+      <div class="relative mx-auto mt-6 w-full max-w-[360px] pt-16">
+        <img
+          src="images/image01.jpg"
+          alt="Couple photo 1"
+          class="float-photo-left relative z-10 ml-1 w-48 aspect-[3/4] rounded-sm border-4 border-white object-cover shadow-lg"
+        />
+        <img
+          src="images/image02.jpg"
+          alt="Couple photo 2"
+          class="float-photo-right relative z-10 -mt-32 ml-auto mr-1 w-44 aspect-[3/4] rounded-sm border-4 border-white object-cover shadow-lg"
+        />
 
-    <!-- Photo Album Section -->
-    <section class="py-2 w-full">
-      <div class="px-6 mb-1 text-center max-w-md mx-auto">
-        <h3 class="text-sm font-semibold text-gray-700 tracking-wider uppercase">OUR GALLERY</h3>
-      </div>
-      
-      <div class="max-w-md mx-auto w-full">
-        <div class="swiper myCoverflowSwiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide"><img src="sub1.jpg" alt="Gallery 1"></div>
-            <div class="swiper-slide"><img src="sub2.jpg" alt="Gallery 2"></div>
-            <div class="swiper-slide"><img src="sub3.jpg" alt="Gallery 3"></div>
-            <div class="swiper-slide"><img src="sub4.jpg" alt="Gallery 4"></div>
-            <div class="swiper-slide"><img src="sub5.jpg" alt="Gallery 5"></div>
-            <div class="swiper-slide"><img src="sub6.jpg" alt="Gallery 6"></div>
-            <div class="swiper-slide"><img src="sub7.jpg" alt="Gallery 7"></div>
+        <!-- Olive Envelope Front -->
+        <div class="relative z-20 -mt-12 rounded-b-xl rounded-t-md bg-olive pt-10 pb-7 px-5 text-white shadow-xl">
+          <div class="mx-auto -mt-14 mb-4 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#e6cfa2] bg-[#cfa76e] text-xs font-serifDisplay font-semibold text-white shadow">
+            Z&amp;K
           </div>
-          <!-- Pagination Dots -->
-          <div class="swiper-pagination !relative !mt-4"></div>
+          <p class="text-[10px] tracking-[0.25em] uppercase text-white/80">You Are Invited</p>
         </div>
+      </div>
+
+      <div class="mt-7">
+        <h2 class="font-serifDisplay text-5xl leading-none text-oliveDark">
+          <br />
+          <span class="font-script text-4xl text-olive">to celebrate with us</span>
+        </h2>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         ၃။ CEREMONY INFO CARD
+         ========================================================= -->
+    <section class="mx-3 rounded-t-[170px] rounded-b-3xl bg-olive px-6 pt-14 pb-12 text-center text-white shadow-lg">
+      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-white/90">Ceremony Info</h3>
+
+      <!-- Parents -->
+      <div class="mt-7 grid grid-cols-2 gap-4 text-xs leading-relaxed text-white/90">
+        <div>
+          <p class="text-[10px] tracking-widest uppercase text-white/70 mb-1">Mr. &amp; Mrs.</p>
+          <p class="font-medium">U San Win</p>
+          <p class="font-medium">Daw Sein Sein Myint</p>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-widest uppercase text-white/70 mb-1">Mr. &amp; Mrs.</p>
+          <p class="font-medium">U Ba</p>
+          <p class="font-medium">Daw Mya</p>
+        </div>
+      </div>
+
+      <p class="mt-7 font-serifDisplay italic text-lg leading-snug text-white/95">
+        With hearts full of happiness<br />
+        we announce our wedding
+      </p>
+
+      <!-- Couple Full Names -->
+      <div class="mt-7 space-y-2">
+        <p class="font-serifDisplay text-3xl tracking-wide">Zaw Lwin Htwe</p>
+        <p class="font-serifDisplay italic text-xl text-white/80">&amp;</p>
+        <p class="font-serifDisplay text-3xl tracking-wide">Khaing Thu Aung</p>
+      </div>
+
+      <!-- Wedding Ceremony -->
+      <div class="mt-9 border-t border-white/20 pt-7 space-y-2">
+        <p class="text-[11px] tracking-[0.2em] uppercase text-white/85">Wedding Ceremony</p>
+        <p class="font-serifDisplay text-xl">Ruby Hall, Mya Kyunthar, Pathein</p>
+        <p class="text-[10px] tracking-[0.25em] uppercase text-white/70 pt-1">At</p>
+        <p class="font-serifDisplay text-2xl">8:00 AM</p>
+
+        <div class="pt-2 flex items-center justify-center gap-4 text-xs tracking-[0.2em] uppercase">
+          <span>Friday</span>
+          <span class="h-6 w-px bg-white/40"></span>
+          <span class="font-serifDisplay text-3xl font-medium">01</span>
+          <span class="h-6 w-px bg-white/40"></span>
+          <span>January</span>
+        </div>
+        <p class="font-serifDisplay text-lg tracking-widest text-white/90">2027</p>
       </div>
     </section>
 
-    <!-- Countdown & Calendar & Map Section -->
-    <section class="px-6 py-6 max-w-md mx-auto w-full space-y-6">
+    <!-- =========================================================
+         ၄။ PHOTO GALLERY (ဘေးနောက်ပုံသေး + အောက်မှာ DOTS INDICATOR)
+         ========================================================= -->
+    <section class="py-12 px-3 text-center overflow-hidden">
+      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-muted">Photo Gallery</h3>
 
-      <!-- 1. Countdown Timer -->
-      <div class="text-center py-2">
-        <h4 class="text-xs font-semibold tracking-widest text-themeColor uppercase mb-1">COUNTDOWN</h4>
-        <div id="countdown" class="text-sm font-bold text-gray-800">
-          <span id="days">00</span> days 
-          <span id="hours">00</span> hours 
-          <span id="minutes">00</span> min 
-          <span id="seconds">00</span> sec
+      <div class="mt-6 relative mx-auto max-w-[430px]">
+        <div
+          id="galleryStage"
+          class="relative flex h-[380px] w-full items-center justify-center select-none cursor-pointer"
+        >
+          <!-- Left Side Preview Photo -->
+          <img
+            id="galleryPrevImg"
+            src="images/image03.jpg"
+            alt="Previous photo"
+            class="absolute left-0 h-[310px] w-[110px] -translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
+          />
+
+          <!-- Center Main Photo -->
+          <img
+            id="galleryImg"
+            src="images/image01.jpg"
+            alt="Gallery photo"
+            class="relative z-10 h-[375px] w-[250px] rounded-3xl border-4 border-white object-cover shadow-2xl transition-all duration-300"
+          />
+
+          <!-- Right Side Preview Photo -->
+          <img
+            id="galleryNextImg"
+            src="images/image02.jpg"
+            alt="Next photo"
+            class="absolute right-0 h-[310px] w-[110px] translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
+          />
+        </div>
+
+        <!-- Dots Indicator (နံပါတ်အစား အစက်လေးများ) -->
+        <div id="galleryDots" class="mt-5 flex items-center justify-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ၅။ RECEPTION INFO, COUNTDOWN, CALENDAR & RSVP
+         ========================================================= -->
+    <section class="mx-4 rounded-3xl border border-olive/25 bg-white/80 px-5 py-9 text-center shadow-sm">
+      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-muted">Reception Info</h3>
+      <p class="mt-4 text-[11px] tracking-[0.18em] uppercase text-muted">The reception will take place at:</p>
+      <p class="mt-2 font-serifDisplay text-2xl text-oliveDark">8:00 AM</p>
+
+      <div class="mt-2 flex items-center justify-center gap-4 text-xs tracking-[0.18em] uppercase text-oliveDark">
+        <span>Friday</span>
+        <span class="h-6 w-px bg-olive/40"></span>
+        <span class="font-serifDisplay text-3xl font-medium">01</span>
+        <span class="h-6 w-px bg-olive/40"></span>
+        <span>January</span>
+      </div>
+      <p class="mt-1 font-serifDisplay text-lg text-oliveDark">2027</p>
+
+      <div class="mt-5 flex justify-center gap-8 text-xs">
+        <div>
+          <p class="text-[10px] tracking-widest uppercase text-muted">Welcome</p>
+          <p class="mt-1 font-serifDisplay text-xl text-oliveDark">8:00 AM</p>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-widest uppercase text-muted">Reception</p>
+          <p class="mt-1 font-serifDisplay text-xl text-oliveDark">10:00 AM</p>
         </div>
       </div>
 
-      <!-- 2. Calendar Card -->
-      <div class="bg-transparent text-gray-800 rounded-2xl p-6 border border-themeColor/30 shadow-sm">
-        <h3 class="text-center text-lg tracking-wider text-themeColor mb-4">February 2028</h3>
-        
-        <div class="grid grid-cols-7 text-center text-xs text-themeColor font-semibold mb-3">
+      <!-- Countdown -->
+      <div class="mt-7">
+        <p class="font-serifDisplay italic text-xl text-oliveDark">Countdown</p>
+        <p id="countdownText" class="mt-1.5 text-xs tracking-wider text-muted tabular-nums">
+          Loading countdown...
+        </p>
+      </div>
+
+      <!-- January 2027 Calendar -->
+      <div class="mx-auto mt-6 max-w-[270px] rounded-xl bg-olive p-3.5 text-white shadow">
+        <p class="font-serifDisplay italic text-lg border-b border-white/20 pb-2">January 2027</p>
+        <div class="mt-2.5 grid grid-cols-7 text-[10px] tracking-wider text-white/75">
           <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
         </div>
+        <div id="calendarDays" class="mt-2 grid grid-cols-7 gap-y-1.5 text-xs tabular-nums"></div>
+      </div>
 
-        <div class="grid grid-cols-7 text-center text-sm gap-y-3 items-center justify-items-center text-gray-700">
-          <span class="text-gray-300"></span>
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
-          <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-          <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
-          <span>21</span><span>22</span>
-          
-          <div class="relative flex items-center justify-center w-8 h-8">
-            <svg class="absolute inset-0 w-full h-full fill-themeColor drop-shadow-sm" viewBox="0 0 24 24">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span class="relative z-10 font-bold text-white text-xs">23</span>
+      <!-- Add to Calendar -->
+      <div class="mt-5">
+        <a
+          href="https://www.google.com/calendar/render?action=TEMPLATE&text=Zaw+Lwin+Htwe+%26+Khaing+Thu+Aung+Wedding&dates=20270101T013000Z/20270101T050000Z&details=Wedding+Ceremony+and+Reception&location=Ruby+Hall,+Mya+Kyunthar,+Pathein"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs underline underline-offset-4 text-muted hover:text-oliveDark"
+        >
+          Add to Calendar
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ၆။ WEDDING RECEPTION VENUE & MAP
+         ========================================================= -->
+    <section class="py-12 px-5 text-center">
+      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-muted">Wedding Reception Venue</h3>
+      <p class="mt-3 font-serifDisplay text-xl text-oliveDark">Ruby Hall</p>
+      <p class="text-xs text-muted">Mya Kyunthar, Pathein</p>
+
+      <div class="mx-auto mt-5 max-w-[320px] overflow-hidden rounded-xl border border-olive/20 bg-white shadow-sm">
+        <iframe
+          title="Venue Map"
+          class="h-52 w-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Mya+Kyunthar,+Pathein,+Myanmar&output=embed"
+        ></iframe>
+      </div>
+
+      <div class="mt-4">
+        <a
+          href="https://maps.app.goo.gl/zG32dTESGEVUdFAB9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-oliveDark hover:underline"
+        >
+          <span>➤</span>
+          <span>Get directions</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ၇။ DRESS CODE
+         ========================================================= -->
+    <section class="py-6 px-5 text-center">
+      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-muted">Dress Code</h3>
+      <p class="mt-2 text-xs text-muted">Party Attire</p>
+
+      <div class="mt-4 flex items-center justify-center gap-4">
+        <span class="h-9 w-9 rounded-full bg-[#8fad6c] shadow" title="Color 1"></span>
+        <span class="h-9 w-9 rounded-full bg-[#4c593d] shadow" title="Color 2"></span>
+        <span class="h-9 w-9 rounded-full bg-[#F6F1E8] border border-olive/25 shadow" title="Color 3"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ၈။ WEDDING DAY SCHEDULE
+         ========================================================= -->
+    <section class="mx-3 mt-8 rounded-t-[140px] rounded-b-3xl bg-olive px-6 pt-12 pb-12 text-white shadow-lg">
+      <h3 class="text-center text-xs font-medium tracking-[0.22em] uppercase text-white/95 leading-relaxed">
+        Wedding<br />Day Schedule
+      </h3>
+
+      <div class="relative mx-auto mt-8 max-w-[330px]">
+        <div class="absolute left-[118px] top-2 bottom-2 w-px bg-white/40"></div>
+
+        <div class="space-y-6 text-xs">
+          <div class="grid grid-cols-[100px_36px_1fr] items-center gap-2">
+            <span class="text-right font-medium tabular-nums">7:30</span>
+            <span class="mx-auto h-2.5 w-2.5 rounded-full bg-white ring-4 ring-white/20"></span>
+            <span class="text-left text-white/95">Starts Photo Shooting</span>
           </div>
 
-          <span>24</span><span>25</span><span>26</span><span>27</span>
-          <span>28</span>
-          <span class="text-gray-300"></span><span class="text-gray-300"></span><span class="text-gray-300"></span><span class="text-gray-300"></span><span class="text-gray-300"></span><span class="text-gray-300"></span>
+          <div class="grid grid-cols-[100px_36px_1fr] items-center gap-2">
+            <span class="text-right font-medium tabular-nums">8:00</span>
+            <span class="mx-auto h-2.5 w-2.5 rounded-full bg-white ring-4 ring-white/20"></span>
+            <span class="text-left text-white/95">Starting Ceremony</span>
+          </div>
+
+          <div class="grid grid-cols-[100px_36px_1fr] items-center gap-2">
+            <span class="text-right font-medium tabular-nums">10:00</span>
+            <span class="mx-auto h-2.5 w-2.5 rounded-full bg-white ring-4 ring-white/20"></span>
+            <span class="text-left text-white/95">Ending Ceremony</span>
+          </div>
+
+          <div class="grid grid-cols-[100px_36px_1fr] items-center gap-2">
+            <span class="text-right font-medium tabular-nums">10:30</span>
+            <span class="mx-auto h-2.5 w-2.5 rounded-full bg-white ring-4 ring-white/20"></span>
+            <span class="text-left text-white/95">Photo Shooting Ends</span>
+          </div>
         </div>
-      </div>
-
-      <!-- 3. Google Map Card -->
-      <div class="bg-white/60 backdrop-blur-sm text-gray-800 rounded-2xl p-4 shadow-md border border-themeColor/30">
-        <div class="relative rounded-xl overflow-hidden h-48 shadow-inner border border-themeColor/20">
-          <iframe 
-            class="w-full h-full border-0 filter contrast-110"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122247.9345094255!2d96.1264427181313!3d16.839097727186178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1949e223e196b%3A0x56f2b1d7d6b0d7ae!2sYangon%2C%20Myanmar%20(Burma)!5e0!3m2!1sen!2smm!4v1700000000000!5m2!1sen!2smm" 
-            allowfullscreen="" 
-            loading="lazy">
-          </iframe>
-          
-          <a href="https://maps.google.com/?q=Yangon" target="_blank" 
-             class="absolute top-3 left-3 bg-white text-gray-900 px-3 py-1.5 rounded-lg text-xs font-semibold shadow-md flex items-center gap-1.5 hover:bg-gray-100 transition">
-            Open in Maps ↗
-          </a>
-        </div>
-
-        <div class="mt-4 text-center">
-          <a href="https://maps.google.com/?q=Yangon" target="_blank" 
-             class="inline-flex items-center justify-center gap-2 text-themeColor text-sm font-medium hover:underline transition">
-            <span>🧭 Get directions</span>
-          </a>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- Closing Section -->
-    <section class="px-6 py-8 text-center bg-gradient-to-t from-gray-50/50 to-transparent w-full">
-      <div class="max-w-md mx-auto">
-        <p class="text-xs text-gray-500 italic">"တက်ရောက်ချီးမြှင့်ပေးကြပါသော ဧည့်ပရိသတ်အပေါင်းအား ကျေးဇူးအထူးတင်ရှိပါသည်။"</p>
       </div>
     </section>
 
-  </main>
+    <!-- =========================================================
+         ၉။ မိတ်ဆွေများ၏ ဆုတောင်းစကား (၃) ခု
+         ========================================================= -->
+    <section class="pt-10 pb-4 px-5">
+      <h3 class="text-center text-xs font-medium tracking-[0.22em] uppercase text-muted mb-5">
+        Best Wishes
+      </h3>
 
-  <!-- Swiper JS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+      <div class="mx-auto max-w-[360px] space-y-3.5">
+        <div class="rounded-xl border border-olive/20 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-oliveDark">B&amp;W Digital Services</span>
+            <span class="text-[11px] text-muted">10/12/2026, 3:24 PM</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-ink">
+            Wishing you both every happiness today and always. Thank you for letting us share in your joy.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-olive/20 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-oliveDark">စိန်ကြီး</span>
+            <span class="text-[11px] text-muted">10/12/2026, 4:30 PM</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-ink">
+            ဒီလင်ဒီမယား ပျော်ရွှင်စွာနဲ့ အိုအောင်မင်းအောင် ပေါင်းစည်းရပြီး အချစ်ခရီး နှစ် ၁၀၀ မက ကြာရှည်ပါစေကြောင်းးးး :D
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-olive/20 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-oliveDark">Zayar</span>
+            <span class="text-[11px] text-muted">10/12/2026, 7:30 PM</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-ink">
+            ချယ်ရီလမ်း ကစောင့်နေမယ် 🤣
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-olive/20 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-oliveDark">Charlotte Dupont</span>
+            <span class="text-[11px] text-muted">1/1/2027, 7:30 AM</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-ink">
+            What a wonderful day. Wishing you a lifetime of laughter, love, and adventures together.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ၁၀။ GIFT BOX (နှိပ်လိုက်ရင် QR ပေါ်လာမည့် MODAL)
+         ========================================================= -->
+    <section class="py-12 px-5 text-center">
+      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-muted">Gift Box</h3>
+
+      <button
+        id="openGiftBtn"
+        type="button"
+        class="group relative mx-auto mt-6 flex flex-col items-center focus:outline-none cursor-pointer"
+        aria-label="Open gift box"
+      >
+        <div class="animate-float-slow relative flex h-44 w-44 items-center justify-center">
+          <img
+            src="images/giftbox.png"
+            alt="Gift box"
+            class="h-40 w-40 object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+
+        <span class="mt-1 text-xs font-medium text-oliveDark group-hover:underline">Tap to open</span>
+      </button>
+
+      <p class="mx-auto mt-8 max-w-[280px] font-serifDisplay italic text-base leading-relaxed text-muted">
+        "ကြွရောက်ချီးမြှင့်ပေးပါသော ဧည့်ပရိတ်သတ်နှင့် မိတ်ဆွေအပေါင်းအား ကျေးဇူးအထူးတင်ရှိပါတယ်ခဗျာ။"
+      </p>
+    </section>
+
+    <!-- =========================================================
+         ၁၁။ FLOATING MUSIC BUTTON (BOTTOM RIGHT)
+         ========================================================= -->
+    <button
+      id="musicToggleBtn"
+      type="button"
+      class="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-olive text-white shadow-xl border-2 border-white/80 hover:bg-oliveDark transition cursor-pointer"
+      aria-label="Toggle music"
+    >
+      <span id="musicIcon" class="spin-disc text-base">🎵</span>
+    </button>
+
+    <audio id="bgMusic" loop preload="auto">
+      <source src="music01wana.m4a" type="audio/mp4" />
+      <source src="music01wana.m4a" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- =========================================================
+       MODAL: GIFT BOX QR MODAL
+       ========================================================= -->
+  <div id="giftModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="w-full max-w-[360px] overflow-hidden rounded-2xl bg-[#FAF8F3] shadow-2xl">
+      <div class="flex items-center justify-between bg-olive px-5 py-4 text-white">
+        <h4 class="text-xs font-semibold tracking-[0.2em] uppercase">For Gift Box</h4>
+        <button id="closeGiftBtn" type="button" class="text-lg leading-none text-white/80 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="max-h-[78vh] overflow-y-auto p-5 space-y-6 text-center">
+        <div class="rounded-xl border border-olive/15 bg-[#324eab] p-4 shadow-sm">
+          <p class="text-xs font-semibold text-white">Qr — Kpay / Wallet</p>
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Groom-Sample-Account-123456"
+            alt="Groom QR Code"
+            class="mx-auto mt-3 h-36 w-36 rounded-lg border p-1.5"
+          />
+          <p class="mt-2 font-mono text-xs text-white">09-422486055 (Kpay)</p>
+          <p class="text-[11px] text-white">ZLH (Sample)</p>
+        </div>
+
+        <div class="rounded-xl border border-olive/15 bg-[#edea1c] p-4 shadow-sm">
+          <p class="text-xs font-semibold text-oliveDark">Qr — Wave / Wallet</p>
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Bride-Sample-Account-987654"
+            alt="Bride QR Code"
+            class="mx-auto mt-3 h-36 w-36 rounded-lg border p-1.5"
+          />
+          <p class="mt-2 font-mono text-xs text-black">09-957561065 (Wave)</p>
+          <p class="text-[11px] text-black">KTA (Sample)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Right-click & Inspect Protection
-    document.addEventListener('contextmenu', function(e) {
-      e.preventDefault();
+    // 1. Open Invitation Overlay & Start Music
+    const introOverlay = document.getElementById('introOverlay');
+    const inviteApp = document.getElementById('inviteApp');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+
+    openInviteBtn.addEventListener('click', () => {
+      introOverlay.classList.add('opacity-0');
+      setTimeout(() => {
+        introOverlay.classList.add('hidden');
+        inviteApp.classList.remove('hidden');
+      }, 350);
+      bgMusic.play().catch(() => {});
     });
 
-    document.addEventListener('keydown', function(e) {
-      if (
-        e.keyCode == 123 || 
-        (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || 
-        (e.ctrlKey && e.keyCode == 85)
-      ) {
-        e.preventDefault();
-        return false;
+    musicToggleBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+        musicIcon.classList.remove('paused-anim');
+      } else {
+        bgMusic.pause();
+        musicIcon.classList.add('paused-anim');
       }
     });
 
-    const swiper = new Swiper('.myCoverflowSwiper', {
-      effect: 'coverflow',
-      grabCursor: true,
-      centeredSlides: true,
-      slidesPerView: 'auto',
-      initialSlide: 3,
-      coverflowEffect: {
-        rotate: 0,
-        stretch: 15,
-        depth: 120,
-        modifier: 2,
-        slideShadows: false,
-      },
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
+    // 2. Side Preview Gallery + Dots Indicator
+    const photos = [
+      'images/image01.jpg',
+      'images/image02.jpg',
+      'images/image03.jpg',
+    ];
+    let photoIdx = 0;
+    const galleryImg = document.getElementById('galleryImg');
+    const galleryPrevImg = document.getElementById('galleryPrevImg');
+    const galleryNextImg = document.getElementById('galleryNextImg');
+    const galleryDots = document.getElementById('galleryDots');
+    const galleryStage = document.getElementById('galleryStage');
+
+    function renderDots() {
+      galleryDots.innerHTML = '';
+      photos.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Photo ${i + 1}`);
+        dot.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${
+          i === photoIdx ? 'w-6 bg-olive' : 'w-2 bg-olive/30 hover:bg-olive/60'
+        }`;
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          photoIdx = i;
+          renderPhoto();
+        });
+        galleryDots.appendChild(dot);
+      });
+    }
+
+    function renderPhoto() {
+      const prevIdx = (photoIdx - 1 + photos.length) % photos.length;
+      const nextIdx = (photoIdx + 1) % photos.length;
+
+      galleryImg.style.opacity = '0.35';
+      setTimeout(() => {
+        galleryImg.src = photos[photoIdx];
+        galleryPrevImg.src = photos[prevIdx];
+        galleryNextImg.src = photos[nextIdx];
+        galleryImg.style.opacity = '1';
+        renderDots();
+      }, 110);
+    }
+
+    function nextPhoto() {
+      photoIdx = (photoIdx + 1) % photos.length;
+      renderPhoto();
+    }
+
+    function prevPhoto() {
+      photoIdx = (photoIdx - 1 + photos.length) % photos.length;
+      renderPhoto();
+    }
+
+    galleryPrevImg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      prevPhoto();
     });
 
-    // Countdown Timer Script (Target: Feb 23, 2028)
-    const weddingDate = new Date("February 23, 2028 11:00:00").getTime();
+    galleryNextImg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextPhoto();
+    });
+
+    let touchStartX = 0;
+    galleryStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    galleryStage.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 35) {
+        if (diff < 0) nextPhoto();
+        else prevPhoto();
+      }
+    }, { passive: true });
+
+    galleryStage.addEventListener('click', (e) => {
+      const rect = galleryStage.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      if (clickX < rect.width * 0.3) prevPhoto();
+      else if (clickX > rect.width * 0.7) nextPhoto();
+      else nextPhoto();
+    });
+
+    renderPhoto();
+
+    // 3. Countdown to January 1, 2027 08:00 AM
+    const targetDate = new Date('2027-01-01T08:00:00').getTime();
+    const countdownText = document.getElementById('countdownText');
 
     function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
-
-      if (distance < 0) {
-        document.getElementById("countdown").innerHTML = "မင်္ဂလာပွဲ အောင်မြင်စွာ ကျင်းပပြီးစီးပါပြီ";
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        countdownText.textContent = 'Today is the big day!';
         return;
       }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("days").innerText = days;
-      document.getElementById("hours").innerText = hours;
-      document.getElementById("minutes").innerText = minutes;
-      document.getElementById("seconds").innerText = seconds;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      countdownText.textContent = `${days} days ${hours} hours ${mins} min ${secs} sec`;
     }
-
-    setInterval(updateCountdown, 1000);
     updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-    // Auto Play & Auto Rotate Script
-    const music = document.getElementById('bg-music');
-    const musicIcon = document.getElementById('music-icon');
-
-    window.addEventListener('DOMContentLoaded', () => {
-      music.play().then(() => {
-        musicIcon.classList.remove('paused');
-        musicIcon.classList.add('animate-spin-slow');
-      }).catch(error => {
-        document.addEventListener('click', function startAudio() {
-          music.play();
-          musicIcon.classList.remove('paused');
-          musicIcon.classList.add('animate-spin-slow');
-        }, { once: true });
-      });
-    });
-
-    function toggleMusic() {
-      if (music.paused) {
-        music.play();
-        musicIcon.classList.remove('paused');
-        musicIcon.classList.add('animate-spin-slow');
-      } else {
-        music.pause();
-        musicIcon.classList.remove('animate-spin-slow');
-        musicIcon.classList.add('paused');
-      }
+    // 4. January 2027 Calendar (Jan 1, 2027 is Friday -> 4 empty slots Mon-Thu)
+    const calendarDays = document.getElementById('calendarDays');
+    for (let i = 0; i < 4; i++) {
+      const empty = document.createElement('span');
+      calendarDays.appendChild(empty);
     }
-  </script>
+    for (let d = 1; d <= 31; d++) {
+      const cell = document.createElement('span');
+      cell.textContent = d;
+      cell.className = 'mx-auto flex h-6 w-6 items-center justify-center rounded-full';
+      if (d === 1) {
+        cell.className = 'mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-white text-oliveDark font-bold shadow';
+      }
+      calendarDays.appendChild(cell);
+    }
 
+    // 5. Gift Box Modal
+    const giftModal = document.getElementById('giftModal');
+    document.getElementById('openGiftBtn').addEventListener('click', () => {
+      giftModal.classList.remove('hidden');
+      giftModal.classList.add('flex');
+    });
+    document.getElementById('closeGiftBtn').addEventListener('click', () => {
+      giftModal.classList.add('hidden');
+      giftModal.classList.remove('flex');
+    });
+    giftModal.addEventListener('click', (e) => {
+      if (e.target === giftModal) {
+        giftModal.classList.add('hidden');
+        giftModal.classList.remove('flex');
+      }
+    });
+  </script>
 </body>
 </html>
