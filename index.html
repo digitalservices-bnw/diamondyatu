@@ -75,6 +75,63 @@
     .paused-anim {
       animation-play-state: paused;
     }
+
+    @font-face {
+      font-family: 'TssyHandwriting';
+      src: url('tssy.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .ceremony-floral-group {
+      position: relative;
+    }
+
+    .ceremony-card-layer {
+      position: relative;
+      z-index: 20; /* Ceremony card ကို အပေါ်ဆုံးမှာ ထားမယ် */
+    }
+
+    .flip-floral {
+      position: absolute;
+      left: 12px;        /* ဘယ်ဘက်ခြမ်းနားမှာ ထားဖို့ */
+      bottom: -155px;    /* Card အောက်ခြေကနေ အောက်ကို တွယ်ဆင်းစေဖို့ */
+      width: 185px;      /* ပုံအရွယ်အစားကို လိုသလို ညှိပါ */
+      height: auto;
+      z-index: 1;        /* စာသားနောက်ကွယ်မှာ ရှိနေစေဖို့ */
+      opacity: 0.5;      /* Opacity 50% */
+      transform: scaleX(-1); /* Vertical flip */
+      pointer-events: none;
+    }
+
+    .love-note-section {
+      position: relative;
+      z-index: 10;       /* Floral (z-index: 1) အပေါ်မှာ စာသား ရှင်းနေစေဖို့ */
+      width: fit-content;
+      max-width: 90%;
+      margin: 66px auto 10px;
+      padding: 0 16px;
+      text-align: left;
+    }
+
+    .love-poem,
+    .love-sign {
+      font-family: 'TssyHandwriting', cursive, sans-serif !important;
+      color: #5a5233;
+    }
+
+    .love-poem {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.95;
+      letter-spacing: 0.2px;
+    }
+
+    .love-sign {
+      margin-top: 10px;
+      text-align: right;
+      font-size: 1.15rem;
+    }
   </style>
 </head>
 <body class="min-h-screen flex justify-center">
@@ -164,53 +221,72 @@
     </header>
 
     <!-- =========================================================
-         ၃။ CEREMONY INFO CARD
+         ၃။ CEREMONY INFO CARD + FLIPPED FLORAL
          ========================================================= -->
-    <section class="mx-3 rounded-t-[170px] rounded-b-3xl bg-olive px-6 pt-14 pb-12 text-center text-white shadow-lg">
-      <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-white/90">Ceremony Info</h3>
+    <div class="ceremony-floral-group">
+      <section class="ceremony-card-layer mx-3 rounded-t-[170px] rounded-b-3xl bg-olive px-6 pt-14 pb-12 text-center text-white shadow-lg">
+        <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-white/90">Ceremony Info</h3>
 
-      <!-- Parents -->
-      <div class="mt-7 grid grid-cols-2 gap-4 text-xs leading-relaxed text-white/90">
-        <div>
-          <p class="text-[10px] tracking-widest uppercase text-white/70 mb-1">Mr. &amp; Mrs.</p>
-          <p class="font-medium">U San Win</p>
-          <p class="font-medium">Daw Sein Sein Myint</p>
+        <!-- Parents -->
+        <div class="mt-7 grid grid-cols-2 gap-4 text-xs leading-relaxed text-white/90">
+          <div>
+            <p class="text-[10px] tracking-widest uppercase text-white/70 mb-1">Mr. &amp; Mrs.</p>
+            <p class="font-medium">U San Win</p>
+            <p class="font-medium">Daw Sein Sein Myint</p>
+          </div>
+          <div>
+            <p class="text-[10px] tracking-widest uppercase text-white/70 mb-1">Mr. &amp; Mrs.</p>
+            <p class="font-medium">U Khin Maung Tun</p>
+            <p class="font-medium">Daw Thin Thin Swe</p>
+          </div>
         </div>
-        <div>
-          <p class="text-[10px] tracking-widest uppercase text-white/70 mb-1">Mr. &amp; Mrs.</p>
-          <p class="font-medium">U Khin Maung Tun</p>
-          <p class="font-medium">Daw Thin Thin Swe</p>
-        </div>
-      </div>
 
-      <p class="mt-7 font-serifDisplay italic text-lg leading-snug text-white/95">
-        With hearts full of happiness<br />
-        we announce our wedding
+        <p class="mt-7 font-serifDisplay italic text-lg leading-snug text-white/95">
+          With hearts full of happiness<br />
+          we announce our wedding
+        </p>
+
+        <!-- Couple Full Names -->
+        <div class="mt-7 space-y-2">
+          <p class="font-serifDisplay text-3xl tracking-wide">Zaw Lwin Htwe</p>
+          <p class="font-serifDisplay italic text-xl text-white/80">&amp;</p>
+          <p class="font-serifDisplay text-3xl tracking-wide">Khaing Thu Aung</p>
+        </div>
+
+        <!-- Wedding Ceremony -->
+        <div class="mt-9 border-t border-white/20 pt-7 space-y-2">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-white/85">Wedding Ceremony</p>
+          <p class="font-serifDisplay text-xl">8th Floor, Swen Hotel, Pathein</p>
+          <p class="text-[10px] tracking-[0.25em] uppercase text-white/70 pt-1">At</p>
+          <p class="font-serifDisplay text-2xl">8:00 AM</p>
+
+          <div class="pt-2 flex items-center justify-center gap-4 text-xs tracking-[0.2em] uppercase">
+            <span>Friday</span>
+            <span class="h-6 w-px bg-white/40"></span>
+            <span class="font-serifDisplay text-3xl font-medium">01</span>
+            <span class="h-6 w-px bg-white/40"></span>
+            <span>January</span>
+          </div>
+          <p class="font-serifDisplay text-lg tracking-widest text-white/90">2027</p>
+        </div>
+      </section>
+
+      <!-- Card အောက်ခြေနောက်ကွယ်ကနေ တွယ်ဆင်းလာမယ့် Flip Floral (Opacity 50%) -->
+      <img src="topfloral.png" alt="" class="flip-floral" />
+    </div>
+
+    <!-- =========================================================
+         ၄။ LOVE NOTE SECTION (Floral အပေါ်မှာ ပေါ်နေမယ်)
+         ========================================================= -->
+    <section class="love-note-section">
+      <p class="love-poem text-sm">
+        ဘာကြောင့် ချစ်တာလဲလို့ မေးရင်<br>
+        တိကျတဲ့ အဖြေတစ်ခု ငါ့မှာ မရှိဘူး။<br>
+        မင်းဖြစ်နေလို့ကိုပဲ<br>
+        ငါ့ဘဝရဲ့ အလှဆုံးအပိုင်းတစ်ခုအဖြစ်<br>
+        တိတ်တဆိတ် မြတ်နိုးနေမိတာပါ။
       </p>
-
-      <!-- Couple Full Names -->
-      <div class="mt-7 space-y-2">
-        <p class="font-serifDisplay text-3xl tracking-wide">Zaw Lwin Htwe</p>
-        <p class="font-serifDisplay italic text-xl text-white/80">&amp;</p>
-        <p class="font-serifDisplay text-3xl tracking-wide">Khaing Thu Aung</p>
-      </div>
-
-      <!-- Wedding Ceremony -->
-      <div class="mt-9 border-t border-white/20 pt-7 space-y-2">
-        <p class="text-[11px] tracking-[0.2em] uppercase text-white/85">Wedding Ceremony</p>
-        <p class="font-serifDisplay text-xl">8th Floor, Swen Hotel, Pathein</p>
-        <p class="text-[10px] tracking-[0.25em] uppercase text-white/70 pt-1">At</p>
-        <p class="font-serifDisplay text-2xl">8:00 AM</p>
-
-        <div class="pt-2 flex items-center justify-center gap-4 text-xs tracking-[0.2em] uppercase">
-          <span>Friday</span>
-          <span class="h-6 w-px bg-white/40"></span>
-          <span class="font-serifDisplay text-3xl font-medium">01</span>
-          <span class="h-6 w-px bg-white/40"></span>
-          <span>January</span>
-        </div>
-        <p class="font-serifDisplay text-lg tracking-widest text-white/90">2027</p>
-      </div>
+      <div class="love-sign text-sm">မောင်လွင်ထွေး</div>
     </section>
 
     <!-- =========================================================
@@ -219,7 +295,7 @@
     <section class="py-12 px-3 text-center overflow-hidden">
       <h3 class="text-xs font-medium tracking-[0.25em] uppercase text-muted">Photo Gallery</h3>
 
-      <div class="mt-6 relative mx-auto max-w-[430px]">
+      <div class="mt-5 relative mx-auto max-w-[430px]">
         <div
           id="galleryStage"
           class="relative flex h-[380px] w-full items-center justify-center select-none cursor-pointer"
@@ -227,7 +303,7 @@
           <!-- Left Side Preview Photo -->
           <img
             id="galleryPrevImg"
-            src="image04.jpg"
+            src="image01.jpg"
             alt="Previous photo"
             class="absolute left-0 h-[310px] w-[110px] -translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
           />
@@ -235,7 +311,7 @@
           <!-- Center Main Photo -->
           <img
             id="galleryImg"
-            src="image01.jpg"
+            src="image02.jpg"
             alt="Gallery photo"
             class="relative z-10 h-[375px] w-[250px] rounded-3xl border-4 border-white object-cover shadow-2xl transition-all duration-300"
           />
@@ -243,7 +319,7 @@
           <!-- Right Side Preview Photo -->
           <img
             id="galleryNextImg"
-            src="image02.jpg"
+            src="image04.jpg"
             alt="Next photo"
             class="absolute right-0 h-[310px] w-[110px] translate-x-5 rounded-2xl object-cover opacity-85 shadow-md transition-all duration-300"
           />
@@ -619,7 +695,9 @@
       'image01.jpg',
       'image02.jpg',
       'image04.jpg',
-      'image03.jpg', // နောက်ပိုင်း ပုံထပ်ထည့်ချင်ရင် ဒီလို comma ခံပြီး ထပ်ထည့်ရုံပါပဲ
+      'image06.jpg',
+      'image07.jpg',
+      'image08.jpg', // နောက်ပိုင်း ပုံထပ်ထည့်ချင်ရင် ဒီလို comma ခံပြီး ထပ်ထည့်ရုံပါပဲ
     ];
     let photoIdx = 0;
     const galleryImg = document.getElementById('galleryImg');
